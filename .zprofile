@@ -12,3 +12,5 @@ export PATH="$HOME/.local/share/mise/shims:$PATH"
 if [ -f "$HOME/.local/share/security-runtimes/java/cacerts-emudhra-fixed" ]; then
   export JAVA_TOOL_OPTIONS="-Djavax.net.ssl.trustStore=$HOME/.local/share/security-runtimes/java/cacerts-emudhra-fixed -Djavax.net.ssl.trustStorePassword=changeit"
 fi
+
+export PATH="$HOME/.local/bin:$PATH"

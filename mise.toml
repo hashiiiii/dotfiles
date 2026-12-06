@@ -16,12 +16,8 @@ experimental = true
 "~/.codex/config.toml"                = ".config/codex/config.toml"
 "~/.codex/herdr-agent-state.sh"       = ".config/codex/herdr-agent-state.sh"
 "~/.codex/hooks.json"                 = ".config/codex/hooks.json"
-"~/.cursor/herdr-agent-state.sh"      = ".config/cursor/herdr-agent-state.sh"
-"~/.cursor/hooks.json"                = ".config/cursor/hooks.json"
-"~/.cursor/mcp.json"                  = ".config/cursor/mcp.json"
-"~/Library/Application Support/Cursor/User/keybindings.json" = ".config/cursor/keybindings.json"
-"~/Library/Application Support/Cursor/User/settings.json"    = ".config/cursor/settings.json"
 "~/Library/Developer/Xcode/UserData/FontAndColorThemes/tokyo-night.xccolortheme" = ".config/xcode/tokyo-night.xccolortheme"
+"~/.local/bin/dsh" = ".config/dsh/bin/dsh"
 
 # Curated sections: semantic keys mise maps to canonical defaults writes.
 [bootstrap.macos.keyboard]
@@ -53,3 +49,23 @@ run = [
   "brew bundle --file={{config_root}}/Brewfile",
   "pre-commit install --install-hooks",
 ]
+
+[tasks.dsh-setup]
+description = "Build the Shiguredo fork of DeepSeek Harness"
+run = """
+set -eu
+
+repo="$HOME/workspace/deepseek-harness"
+
+if [ ! -d "$repo/.git" ]; then
+  git clone --branch shiguredo \
+    https://github.com/shiguredo/deepseek-harness.git \
+    "$repo"
+fi
+
+cd "$repo"
+node_tool="node@$(jq -er '.nodeVersion' scripts/primary-runtime/lock.json)"
+pnpm_tool="npm:$(jq -er '.packageManager' package.json)"
+mise exec "$node_tool" "$pnpm_tool" -- pnpm install --frozen-lockfile
+mise exec "$node_tool" "$pnpm_tool" -- pnpm run build
+"""

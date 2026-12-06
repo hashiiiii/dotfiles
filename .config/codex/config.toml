@@ -2,8 +2,8 @@ notify = [
     "/Users/hashiiiii/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient",
     "turn-ended",
 ]
-model = "gpt-6.2-sol"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.2-astra"
+model_reasoning_effort = "max"
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
 approvals_reviewer = "user"
@@ -93,6 +93,12 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/hashiiiii/workspace/Junior-Programmer-Starter-Files-U6"]
+trust_level = "trusted"
+
+[projects."/Users/hashiiiii/workspace/Play"]
+trust_level = "trusted"
+
+[projects."/Users/hashiiiii/workspace/performance"]
 trust_level = "trusted"
 
 [features]
@@ -235,10 +241,37 @@ enabled = true
 [plugins."rules-for-ai@hashiiiii"]
 enabled = true
 
+[plugins."dotnet@dotnet-agent-skills"]
+enabled = true
+
+[plugins."dotnet-advanced@dotnet-agent-skills"]
+enabled = true
+
+[plugins."dotnet-data@dotnet-agent-skills"]
+enabled = true
+
+[plugins."dotnet-diag@dotnet-agent-skills"]
+enabled = true
+
+[plugins."dotnet-msbuild@dotnet-agent-skills"]
+enabled = true
+
+[plugins."dotnet-nuget@dotnet-agent-skills"]
+enabled = true
+
+[plugins."dotnet-test@dotnet-agent-skills"]
+enabled = true
+
+[plugins."dotnet-test-migration@dotnet-agent-skills"]
+enabled = true
+
+[plugins."dotnet11@dotnet-agent-skills"]
+enabled = true
+
 [mcp_servers.node_repl]
 args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
@@ -253,8 +286,8 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1117.41037"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/hashiiiii/.codex/plugins/cache/openai-bundled/browser/26.1117.41037/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1201.41126"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/hashiiiii/.codex/plugins/cache/openai-bundled/browser/26.1201.41126/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/hashiiiii/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"

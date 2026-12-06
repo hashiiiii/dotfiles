@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+repo="$HOME/workspace/deepseek-harness"
+entry="$repo/apps/cli/lib/bin.js"
+
+if [ ! -f "$entry" ]; then
+  echo "Run 'mise run dsh-setup' from the dotfiles repository to build DSH." >&2
+  exit 1
+fi
+
+node_version=$(jq -er '.nodeVersion' "$repo/scripts/primary-runtime/lock.json")
+# Keep the caller's PATH so workspace commands can use their own Node.js version.
+node=$(mise -C "$repo" which node --tool "node@$node_version")
+
+export DSH_TELEMETRY_DISABLED=1
+exec "$node" "$entry" "$@"

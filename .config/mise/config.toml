@@ -1,10 +1,11 @@
 [tools]
-dotnet = '9'
+dotnet = '10'
 python = '3.10'
 ruby = '3.4.2'
 go = '1.26.10'
 rust = "1.91.1"
-node = "24.22.1"
+node = "24.22.3"
+"npm:pnpm" = "11.28.5"
 "npm:skills" = "1.7.6"
 bun = "canary"
 deno = "2.9.8"
