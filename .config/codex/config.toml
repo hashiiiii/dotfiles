@@ -2,8 +2,8 @@ notify = [
     "/Users/hashiiiii/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient",
     "turn-ended",
 ]
-model = "gpt-6.2-astra"
-model_reasoning_effort = "max"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
 approvals_reviewer = "user"
@@ -99,6 +99,9 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/hashiiiii/workspace/performance"]
+trust_level = "trusted"
+
+[projects."/Users/hashiiiii/workspace/deepseek-harness-me"]
 trust_level = "trusted"
 
 [features]
@@ -292,30 +295,6 @@ SKY_CUA_SERVICE_PATH = "/Users/hashiiiii/.codex/computer-use/Codex Computer Use.
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
-[mcp_servers.context7]
-command = "npx"
-args = [
-    "-y",
-    "@upstash/context7-mcp@latest",
-]
-enabled = false
-
-[mcp_servers.deepwiki]
-command = "npx"
-args = [
-    "-y",
-    "mcp-deepwiki@latest",
-]
-enabled = false
-
-[mcp_servers.playwright]
-command = "npx"
-args = [
-    "-y",
-    "@playwright/mcp@latest",
-]
-enabled = false
-
 [mcp_servers.computer-use]
 command = "/Users/hashiiiii/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
 args = ["mcp"]
@@ -350,7 +329,7 @@ trusted_hash = "sha256:f71bea33c37ea7ac8ede652b46a569e76102484ef96ee6848d1730ee7
 enabled = true
 
 [hooks.state."/Users/hashiiiii/.codex/hooks.json:user_prompt_submit:0:0"]
-trusted_hash = "sha256:6348ee05b4efcca4770ca4f3b8ba84c20d9563d320cabcb88fd5936d270c7569"
+trusted_hash = "sha256:1bbf80a578a86f31ebe527dd23122c0325a86924605bc751ce7afdc4fee2af28"
 
 [hooks.state."rules-for-ai@hashiiiii:hooks/hooks.json:pre_tool_use:0:0"]
 trusted_hash = "sha256:6fc6a5623a7eb288596f532cbdd29f48dc181eb3fd854b84fc461f504e908294"
@@ -364,10 +343,23 @@ trusted_content_hash = "sha256:7c6b62741795b1c67485952571640b3f3f1c4b4a9c175b1f2
 trusted_hash = "sha256:65798b364eebf0aeaea46ac57a9c1d5a3b72ee8ba5d94bbd0eaa056185f0b3ca"
 enabled = true
 
+[hooks.state."/Users/hashiiiii/.codex/hooks.json:pre_tool_use:0:0"]
+trusted_hash = "sha256:e87180aa7a845a4e8671c742154d02f3336ff1693cd84353786950676a35b646"
+
+[hooks.state."/Users/hashiiiii/.codex/hooks.json:permission_request:0:0"]
+trusted_hash = "sha256:59a36501523d6a8b85cc02c3a736ad805de653ce908e10b602125d648115300c"
+
+[hooks.state."/Users/hashiiiii/.codex/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:1d4424675dbac0e5f5247f7637f48d3e4ad1e3f906f9fd05a92257543f684ec0"
+
+[hooks.state."/Users/hashiiiii/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:8fa5975ee559d019faf357e2e7880255e6b26a108505ece97171c4988eef96e9"
+
 [tui]
 status_line = ["model-with-reasoning", "current-dir", "model", "reasoning", "git-branch", "pull-request-number", "branch-changes", "run-state", "context-remaining", "fast-mode"]
 status_line_use_colors = true
 screen_reader_detection_done = true
+sidebar_width_percent = 28
 
 [tui.model_availability_nux]
 gpt-6-astra = 4

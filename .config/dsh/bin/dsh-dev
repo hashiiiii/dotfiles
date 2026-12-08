@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "${1-}" = web ]; then
+    shift
+    set -- web --port 3081 "$@"
+fi
+exec "$HOME/.config/dsh/runtime.zsh" dev-run "$@"
