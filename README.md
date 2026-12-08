@@ -39,6 +39,6 @@ To register DEV on another machine, add `dsh-dev` alongside `dsh` in [Paseo's pr
 
 ## Agent rules and skills
 
-Run `mise bootstrap` to install rules and skills from the [rules-for-ai](https://github.com/hashiiiii/rules-for-ai) checkout next to dotfiles. Bootstrap clones the repository if missing and leaves an existing checkout as it is. It runs `rules-for-ai.sh install dsh user` when the checkout supports it. With older releases, bootstrap links the same files into `~/.agents/` directly.
+Run `mise bootstrap` to install or update DSH rules and shared skills from the default branch of [rules-for-ai](https://github.com/hashiiiii/rules-for-ai). The installer fetches the repository into a temporary directory and installs into the DSH user scope.
 
 DSH reads both the shared instructions and skills. Codex and the Cursor editor also discover the shared skills. Claude Code uses its own plugin or `~/.claude/skills/`.

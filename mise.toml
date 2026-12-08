@@ -51,44 +51,23 @@ run = [
   "pre-commit install --install-hooks",
   '''
   set -eu
-  repo="{{config_root}}/../rules-for-ai"
-  if [ ! -e "$repo" ] && [ ! -L "$repo" ]; then
-    git clone https://github.com/hashiiiii/rules-for-ai.git "$repo"
-  fi
-  repo=$(CDPATH='' cd -P "$repo" && pwd -P)
-  case $(sh "$repo/rules-for-ai.sh" --help) in
-    *'|dsh>'*) exec sh "$repo/rules-for-ai.sh" install dsh user ;;
-  esac
-
-  # Older releases have the shared files but lack the DSH installer.
-  shared="$HOME/.agents"
-  set -- AGENTS.md
-  test -f "$repo/AGENTS.md"
-  for skill in "$repo"/skills/*/SKILL.md; do
-    [ -f "$skill" ] || continue
-    dir=${skill%/SKILL.md}
-    set -- "$@" "skills/${dir##*/}"
-  done
-  for path in "$shared" "$shared/skills"; do
-    if [ -L "$path" ] || { [ -e "$path" ] && [ ! -d "$path" ]; }; then
-      printf 'Expected a directory: %s\n' "$path" >&2
-      exit 1
-    fi
-  done
-  for rel do
-    path="$shared/$rel"
-    if [ -e "$path" ] || [ -L "$path" ]; then
-      if [ ! -L "$path" ] || [ ! "$path" -ef "$repo/$rel" ]; then
-        printf 'Shared rules path already exists: %s\n' "$path" >&2
-        exit 1
+  source=https://github.com/hashiiiii/rules-for-ai.git
+  temp=$(mktemp -d)
+  trap 'rm -rf "${temp:?}"' EXIT
+  git clone --quiet --depth 1 "$source" "$temp/rules-for-ai"
+  (
+    # The installer preserves symlinks. Drop only links made by the old bootstrap.
+    parent="{{config_root}}/.."
+    legacy=$(CDPATH='' cd -P "$parent" && pwd -P)/rules-for-ai
+    for path in "$HOME/.agents/AGENTS.md" "$HOME/.agents/skills/"*; do
+      [ -z "${DSH_AGENTS_HOME:-}" ] && [ ! -L "$HOME/.agents" ] && [ ! -L "${path%/*}" ] && [ -L "$path" ] || continue
+      rel=${path#"$HOME/.agents/"}
+      if [ "$(readlink "$path")" = "$legacy/$rel" ]; then
+        unlink "$path"
       fi
-    fi
-  done
-  mkdir -p "$shared/skills"
-  for rel do
-    path="$shared/$rel"
-    [ -L "$path" ] || ln -s "$repo/$rel" "${path%/*}/"
-  done
+    done
+    sh "$temp/rules-for-ai/rules-for-ai.sh" install dsh user
+  )
   ''',
 ]
 
