@@ -1,3 +1,5 @@
+tap "stablyai/orca"           # Homebrew tap for the Orca cask
+
 # Base utilities
 brew "eza"                    # Modern replacement for ls
 brew "gcc"                    # GNU Compiler Collection
@@ -39,6 +41,9 @@ brew "buf"                    # Protocol Buffers tooling
 brew "homebrew/core/bun"      # JavaScript runtime
 brew "herdr"                  # Agent multiplexer for terminal AI agents
 brew "ccusage"                # Agent cost visualizer
+brew "llvm"                   # LLVM compiler toolchain
+brew "lld"                    # LLVM linker
+brew "qemu"                   # Machine emulator and virtualizer
 
 # Security (commit-time secret-leak guard; see .pre-commit-config.yaml)
 brew "gitleaks"               # Secret scanner used by the pre-commit hook
@@ -68,8 +73,10 @@ cask "codex"                  # AI coding agent by OpenAI
 cask "chatgpt"                # AI assistant
 cask "macshot"                # Screen shot tool
 cask "1password"              # Password manager
-cask "paseo"                  # Remote coding agent orchestration
 cask "tailscale-app"          # Private mesh VPN
+cask "antigravity-cli"        # Terminal interface for Antigravity agents
+cask "nani"                   # AI translation app
+cask "stablyai/orca/orca"     # IDE for managing AI coding agents across terminals and worktrees
 
 # Fonts
 cask "font-jetbrains-mono-nerd-font"
