@@ -247,8 +247,8 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1212.21740"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/hashiiiii/.codex/plugins/cache/openai-bundled/browser/26.1212.21740/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1212.42035"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/hashiiiii/.codex/plugins/cache/openai-bundled/browser/26.1212.42035/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/hashiiiii/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
@@ -270,7 +270,7 @@ external-agent-import-sync-enabled = false
 notifications-turn-mode = "always"
 hotkey-window-projectless-default-enabled = true
 show-context-window-usage = true
-conversationDetailMode = "STEPS_PROSE"
+conversationDetailMode = "STEPS_COMMANDS"
 git-pull-request-merge-method = "squash"
 git-branch-prefix = ""
 keepRemoteControlAwakeWhilePluggedIn = true
@@ -390,9 +390,6 @@ trusted_hash = "sha256:67367d1424906a2466d515df86633a43e3f4c615de479bea4cb72265d
 [projects."/Users/hashiiiii"]
 trust_level = "trusted"
 
-[projects."/Users/hashiiiii/orca/workspaces/uni-bot/oarfish"]
-trust_level = "trusted"
-
 [projects."/Users/hashiiiii/.orca/bots/matsuri"]
 trust_level = "trusted"
 
@@ -405,3 +402,5 @@ trust_level = "trusted"
 [projects."/Users/hashiiiii/orca/workspaces/PrefabLens/amphipod"]
 trust_level = "trusted"
 
+[projects."/Users/hashiiiii/workspace/zenn-preview"]
+trust_level = "trusted"

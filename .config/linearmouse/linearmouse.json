@@ -1,5 +1,5 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.11.4",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
   "schemes" : [
     {
       "if" : {
@@ -21,7 +21,24 @@
       "pointer" : {
         "acceleration" : 0,
         "disableAcceleration" : false,
+        "redirectsToScroll" : true,
+        "redirectsToScrollTrigger" : {
+          "input" : {
+            "button" : 0
+          },
+          "modifiers" : [
+            "control"
+          ]
+        },
         "speed" : 0.8
+      },
+      "scrolling" : {
+        "acceleration" : {
+          "vertical" : 0
+        },
+        "speed" : {
+          "vertical" : 20.5
+        }
       }
     }
   ]
